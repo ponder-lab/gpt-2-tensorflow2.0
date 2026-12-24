@@ -334,7 +334,8 @@ class Gpt2(tf.keras.Model):
 							step=0,
 							profiler_outdir=LOG_DIR)
 
-				if step % 500 == 0:
+				# corpus harness: run the test evaluation once within the 100-step cap, so _test_step is exercised.
+				if step % 100 == 0:
 					losses = []
 					perplexities = []
 					for (test_step, (test_inputs, test_targets)) in enumerate(test_dataset):
@@ -354,7 +355,9 @@ class Gpt2(tf.keras.Model):
 					                 test_perplexity,
 					                 result_type="Test")
 
+					io_time = timeit.default_timer()
 					ckpt_save_path = self.ckpt_manager.save()
+					Gpt2.skipped_time += timeit.default_timer() - io_time
 					print_time = timeit.default_timer()
 					print('Saving checkpoint for step {} at {}'.format(step.numpy(),
 					                                                   ckpt_save_path))
