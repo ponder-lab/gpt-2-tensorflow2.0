@@ -355,7 +355,9 @@ class Gpt2(tf.keras.Model):
 					                 test_perplexity,
 					                 result_type="Test")
 
+					io_time = timeit.default_timer()
 					ckpt_save_path = self.ckpt_manager.save()
+					Gpt2.skipped_time += timeit.default_timer() - io_time
 					print_time = timeit.default_timer()
 					print('Saving checkpoint for step {} at {}'.format(step.numpy(),
 					                                                   ckpt_save_path))
