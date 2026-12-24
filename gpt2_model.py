@@ -334,7 +334,8 @@ class Gpt2(tf.keras.Model):
 							step=0,
 							profiler_outdir=LOG_DIR)
 
-				if step % 500 == 0:
+				# corpus harness: run the test evaluation once within the 100-step cap, so _test_step is exercised.
+				if step % 100 == 0:
 					losses = []
 					perplexities = []
 					for (test_step, (test_inputs, test_targets)) in enumerate(test_dataset):
